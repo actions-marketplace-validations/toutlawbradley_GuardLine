@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 
+
 @dataclass
 class Finding:
     scanner: str          # Which scanner produced this ("secrets", "dependencies", etc.)
@@ -25,7 +26,10 @@ class Report:
     findings: list[Finding]  # List of findings from the scan
     summary: ReportSummary   # Summary of the scan
     scan_duration: float     # Duration of the scan
-    scan_level: str          # Level of the scan
     files_scanned: int       # Number of files scanned
     guardline_version: str   # Version of GuardLine
 
+@dataclass                 
+class ScanResult:
+    findings: list[Finding]  
+    checks_run: int
